@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salon Appointment Booking | Styly Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #b9935a;
+      --primary-dark: #7c5d27;
+      --secondary-color: #232120;
+      --background: #f6f2ee;
+      --light: #fff;
+      --gray: #888;
+      --accent: #e7cfa7;
+      --success: #8bc34a;
+      --danger: #e57373;
+      --border-radius: 14px;
+      --box-shadow: 0 6px 32px rgba(185, 147, 90, 0.13), 0 1.5px 5px rgba(35,33,32,0.09);
+    }
+
+    html, body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: var(--background);
+      color: var(--secondary-color);
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover { color: var(--primary-dark); }
+
+    .container {
+      width: 90%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--light);
+      box-shadow: var(--box-shadow);
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+      padding: 0;
+      top: 0;
+      left: 0;
+      transition: box-shadow 0.3s, background 0.3s;
+    }
+    header.scrolled {
+      background: #fffbe7;
+      box-shadow: 0 10px 30px rgba(185, 147, 90, 0.14);
+    }
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-icon i {
+      font-size: 2.3rem;
+      color: var(--primary-color);
+      filter: drop-shadow(0 2px 6px #e7cfa7aa);
+    }
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary-dark);
+      letter-spacing: 1.2px;
+    }
+    .logo-text p {
+      margin: 0;
+      font-size: 0.82rem;
+      letter-spacing: 2.2px;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 36px;
+    }
+    nav ul li a {
+      font-weight: 500;
+      color: var(--secondary-color);
+      font-size: 1rem;
+      letter-spacing: 1.2px;
+      padding: 8px 0 6px;
+      position: relative;
+      transition: color 0.2s;
+    }
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: var(--primary-color);
+    }
+    nav ul li a.active::after,
+    nav ul li a:hover::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 2.5px;
+      background: var(--primary-color);
+      border-radius: 2px;
+      margin-top: 2px;
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.9rem;
+      cursor: pointer;
+      color: var(--primary-dark);
+      margin-left: 20px;
+    }
+
+    /* Hero Section */
+    .page-hero {
+      height: 44vh;
+      min-height: 340px;
+      background: linear-gradient(120deg,rgba(185,147,90,0.16) 0%,rgba(35,33,32,0.11) 100%),
+                  url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      color: #fff;
+      position: relative;
+      margin-bottom: 30px;
+      padding-top: 76px;
+      z-index: 3;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,rgba(35,33,32,0.24) 0%,rgba(185,147,90,0.22) 100%);
+      z-index: 1;
+    }
+    .page-hero .container {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 38px;
+    }
+    .page-hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      color: #fff;
+      text-shadow: 0 3px 16px rgba(35,33,32,0.19);
+    }
+    .page-hero p {
+      font-size: 1.25rem;
+      color: #fffdfd;
+      text-shadow: 0 1.5px 7px rgba(35,33,32,0.14);
+      margin: 0;
+      opacity: 0.98;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 80px 0 50px;
+      background: var(--background);
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .section-title h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 20px;
+      margin-bottom: 0;
+    }
+    .section-title h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 3.5px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: flex-start;
+    }
+    .contact-info,
+    .contact-form {
+      background: var(--light);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 40px 36px 32px 36px;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .info-item i {
+      font-size: 1.6rem;
+      color: var(--primary-color);
+      min-width: 32px;
+      text-shadow: 0 2px 6px #e7cfa7aa;
+      margin-top: 2px;
+    }
+    .info-item h4 {
+      margin: 0 0 4px;
+      font-size: 1.06rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .info-item p {
+      margin: 0;
+      font-size: 1.03rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--background);
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      box-shadow: 0 2px 12px #e7cfa788;
+      transition: background 0.2s, color 0.2s, transform 0.14s;
+    }
+    .social-links a:hover {
+      background: var(--primary-color);
+      color: var(--light);
+      transform: scale(1.13) translateY(-2px);
+    }
+
+    /* Contact Form */
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+      margin-bottom: 26px;
+      letter-spacing: 1.2px;
+      position: relative;
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+    .contact-form h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 48px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+    .form-group {
+      margin-bottom: 22px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e7cfa7;
+      border-radius: 9px;
+      font-size: 1.04rem;
+      font-family: inherit;
+      background: #fcf9f4;
+      color: var(--secondary-color);
+      transition: border 0.18s, box-shadow 0.18s;
+      margin-top: 2px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 0 2.5px #e7cfa7bb;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .time-slots,
+    .service-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin-top: 7px;
+    }
+    .time-slot, .service-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 140px;
+    }
+    .btn {
+      background: linear-gradient(90deg,var(--primary-color) 60%,var(--primary-dark) 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 13px 36px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1.04rem;
+      cursor: pointer;
+      box-shadow: 0 2px 12px #e7cfa799;
+      letter-spacing: 2px;
+      transition: background 0.2s, color 0.2s, transform 0.13s;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg,var(--primary-dark) 30%,var(--primary-color) 100%);
+      color: #fffbe7;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 68px 0 52px 0;
+      background: var(--accent);
+      position: relative;
+    }
+    .map-container {
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 36px;
+      margin: 0 auto;
+      max-width: 900px;
+      text-align: center;
+    }
+    .map-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 370px;
+      border: none;
+      border-radius: 12px;
+      margin-bottom: 19px;
+      box-shadow: 0 2px 16px #e7cfa788;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary-color);
+      color: #fff;
+      padding: 90px 0 28px 0;
+      position: relative;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+    .footer-wave {
+      position: absolute;
+      top: -70px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%23232120" opacity=".28"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%23232120" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23232120"/></svg>');
+      background-size: cover;
+      z-index: 1;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 35px;
+      margin-bottom: 44px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.26rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      letter-spacing: 1.2px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 36px;
+      height: 2px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+    .footer-col p,
+    .footer-links li,
+    .footer-links a {
+      font-size: 0.98rem;
+      color: #d6c9b5;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links a {
+      color: #d6c9b5;
+      transition: color 0.19s, transform 0.14s;
+      display: inline-block;
+    }
+    .footer-links a:hover {
+      color: var(--primary-color);
+      transform: translateX(4px) scale(1.07);
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 19px;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      background: #1e1c1a;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.09rem;
+      transition: background 0.2s, color 0.2s, transform 0.13s;
+    }
+    .footer-social a:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: scale(1.1) translateY(-2px);
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.98rem;
+      color: #c0b398;
+      border-top: 1px solid #3d362b;
+      padding-top: 20px;
+      margin-top: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+      .map-container {
+        padding: 22px;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      nav ul {
+        flex-direction: column;
+        background: #fffbe7;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        padding: 16px 0;
+        box-shadow: 0 8px 22px #e7cfa788;
+        display: none;
+        z-index: 20;
+      }
+      nav ul.show {
+        display: flex;
+      }
+      nav ul li {
+        margin: 0 0 9px 0;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .page-hero {
+        height: 34vh;
+        min-height: 220px;
+        padding-top: 64px;
+      }
+      .page-hero h2 { font-size: 2.15rem; }
+      .section-title h3 { font-size: 1.5rem; }
+    }
+    @media (max-width: 520px) {
+      .contact-info, .contact-form, .map-container {
+        padding: 13px 7px 25px 7px;
+      }
+      .page-hero h2 { font-size: 1.25rem; }
+      .footer-col h3 { font-size: 1.01rem; }
+      .footer-grid { gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header/Navigation -->
+  <header id="header">
+    <div class="container header-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-cut"></i>
+        </div>
+        <div class="logo-text">
+          <h1>STYLY ZONE</h1>
+          <p>Luxury Unisex Salon</p>
+        </div>
+      </div>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="mobile-menu" id="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>Book an appointment or ask us anything - we'd love to hear from you</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="section-title">
+        <h3>Get In Touch</h3>
+      </div>
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Our Salon</h3>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Address</h4>
+              <p>Styly Zone Unisex Salon, Sri Ram Nilaya, No. 246/247,<br>
+                 Hegganahalli Main Road, above HDFC Bank,<br>
+                 Doddanna Industrial Estate, Hegganahalli,<br>
+                 Bengaluru, Karnataka 560091</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+919108426606">+91 91084 26606</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:hello@stylyzone.com">hello@stylyzone.com</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>Hours</h4>
+              <p>Monday - Friday: 7am - 10pm<br>
+                 Saturday: 6am - 11pm<br>
+                 Sunday: 6am - 11.30pm</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="https://www.instagram.com/styly_zone_unisex_salon" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/stylyzone" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://g.co/kgs/RNEa9Jo" target="_blank"><i class="fas fa-map-pin"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3>Appointment Booking</h3>
+          <form action="https://api.web3forms.com/submit" method="POST" id="bookingForm" autocomplete="off">
+            <input type="hidden" name="access_key" value="e266da56-283c-424d-b3c9-d35be226cdae">
+            <input type="hidden" name="subject" value="New Salon Appointment Booking">
+
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" name="name" id="name" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" name="email" id="email" required placeholder="your.email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" name="phone" id="phone" required placeholder="(123) 456-7890">
+            </div>
+            <div class="form-group">
+              <label for="date">Appointment Date</label>
+              <input type="date" name="date" id="date" required>
+            </div>
+            <div class="form-group">
+              <label>Preferred Time Slot</label>
+              <div class="time-slots">
+                <div class="time-slot">
+                  <input type="radio" id="morning" name="time" value="Morning (9am-12pm)" required>
+                  <label for="morning">Morning (9am-12pm)</label>
+                </div>
+                <div class="time-slot">
+                  <input type="radio" id="afternoon" name="time" value="Afternoon (12pm-4pm)">
+                  <label for="afternoon">Afternoon (12pm-4pm)</label>
+                </div>
+                <div class="time-slot">
+                  <input type="radio" id="evening" name="time" value="Evening (4pm-8pm)">
+                  <label for="evening">Evening (4pm-8pm)</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Services Needed</label>
+              <div class="service-options">
+                <div class="service-option">
+                  <input type="checkbox" id="haircut" name="services[]" value="Haircut">
+                  <label for="haircut">Haircut</label>
+                </div>
+                <div class="service-option">
+                  <input type="checkbox" id="coloring" name="services[]" value="Coloring">
+                  <label for="coloring">Coloring</label>
+                </div>
+                <div class="service-option">
+                  <input type="checkbox" id="styling" name="services[]" value="Styling">
+                  <label for="styling">Styling</label>
+                </div>
+                <div class="service-option">
+                  <input type="checkbox" id="manicure" name="services[]" value="Manicure">
+                  <label for="manicure">Manicure</label>
+                </div>
+                <div class="service-option">
+                  <input type="checkbox" id="pedicure" name="services[]" value="Pedicure">
+                  <label for="pedicure">Pedicure</label>
+                </div>
+                <div class="service-option">
+                  <input type="checkbox" id="facial" name="services[]" value="Facial">
+                  <label for="facial">Facial</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="stylist">Preferred Stylist (Optional)</label>
+              <select name="stylist" id="stylist">
+                <option value="">No preference</option>
+                <option value="Jessica">Jessica</option>
+                <option value="Michael">Michael</option>
+                <option value="Sarah">Sarah</option>
+                <option value="David">David</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="notes">Special Requests or Notes</label>
+              <textarea name="notes" id="notes" rows="4" placeholder="Any special requirements or notes for your appointment..."></textarea>
+            </div>
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" style="display:none;">
+            <button type="submit" class="btn">Book Appointment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="container map-container">
+      <h2>Find Us on Google Maps</h2>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.487187932823!2d77.5140491750779!3d13.013255787306881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3dbe07e2c5eb%3A0x4b0f38a21f7ad85a!2sSTYLY%20ZONE%20Luxury%20Unisex%20Salon!5e0!3m2!1sen!2sin!4v1690913143084!5m2!1sen!2sin"
+        width="100%"
+        height="400"
+        style="border:0; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <a href="https://maps.google.com/?q=STYLY+ZONE+Luxury+Unisex+Salon" target="_blank" class="btn" style="margin-top: 20px;">Get Directions</a>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-wave"></div>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>About Styly Zone</h3>
+        <p>We provide premium beauty services with a focus on quality and customer satisfaction. Our team of professionals is dedicated to making you look and feel your best.</p>
+        <div class="footer-social">
+       
+          <a href="https://www.instagram.com/styly_zone_unisex_salon?igsh=MW94ejZvYm10aThkNQ=="><i class="fab fa-instagram"></i></a>
+           <a href="http://www.youtube.com/@StylyZoneUnisexSalonhairfixing"><i class="fab fa-youtube"></i></a>
+         <a href="#"><i class="fab fa-facebook-f"></i></a>
+             <a href="https://wa.me/7204060676"><i class="fab fa-whatsapp"></i></a>
+
+          
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Book Appointment</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Styly Zone Unisex Salon, Sri Ram Nilaya, No. 246/247, Hegganahalli Main Road, Bengaluru, Karnataka 560091</p>
+        <p><i class="fas fa-phone"></i> +91 91084 26606</p>
+        <p><i class="fas fa-envelope"></i>stylyzone@gmail.com</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 7am-10pm<br>Sat: 6am-11pm<br>Sun: 6am-11.30pm</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 Styly Zone. All rights reserved. | <a href="#" style="color: var(--primary-color);">Privacy Policy</a> | <a href="#" style="color: var(--primary-color);">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Set minimum date to today
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    // Mobile menu toggle for responsive nav
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navMenu = document.getElementById('nav-menu');
+    mobileMenu.addEventListener('click', function() {
+      navMenu.classList.toggle('show');
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function () {
+      const header = document.getElementById('header');
+      if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Form validation
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function(e) {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('date').value.trim();
+      const timeSelected = document.querySelector('input[name="time"]:checked');
+
+      if (!name || !email || !phone || !date || !timeSelected) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+        return false;
+      }
+
+      // Basic email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        e.preventDefault();
+        alert('Please enter a valid email address.');
+        return false;
+      }
+
+      // Basic phone validation
+      const phoneRegex = /^[\d\s\-\(\)]+$/;
+      const cleanedPhone = phone.replace(/\D/g, '');
+      if (cleanedPhone.length < 7 || !phoneRegex.test(phone)) {
+        e.preventDefault();
+        alert('Please enter a valid phone number.');
+        return false;
+      }
+
+      // If all validations pass, the form will submit
+      alert('Thank you for your booking! We will contact you shortly to confirm your appointment.');
+    });
+  </script>
+</body>
+</html>
